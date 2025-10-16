@@ -1,0 +1,17 @@
+{
+  "LoginPage": {
+    "title": "Welcome to badhybrix-curator",
+    "subtitle": "The bridge for your music. Connect with Spotify to begin your journey.",
+    "loginButton": "Login with Spotify",
+    "loading": "Authenticating your session...",
+    "errorTitle": "Authentication Failed",
+    "errorMessage": "There was an issue connecting your Spotify account. Please try again."
+  },
+  "ArtistDashboardLayout": {
+    "sidebarTitle": "badhybrix",
+    "navDashboard": "Dashboard",
+    "navSubmit": "Submit Song",
+    "navHistory": "History",
+    "headerWelcome": "Welcome, {displayName}"
+  }
+}

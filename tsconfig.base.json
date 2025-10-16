@@ -1,0 +1,28 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/config/*": ["packages/config/*"],
+      "@/logger": ["packages/logger/src/index.ts"],
+      "@/schemas/*": ["packages/schemas/src/*"],
+      "@/ui/*": ["packages/ui/src/*"],
+      "@/utils/*": ["packages/utils/src/*"],
+      "~/api/*": ["apps/api/src/*"],
+      "~/web/*": ["apps/web/src/*"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

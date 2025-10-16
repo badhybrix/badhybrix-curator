@@ -1,0 +1,104 @@
+// prisma/schema.prisma
+// @file: Esquema Soberano de la Base de Datos
+// @description: Única Fuente de Verdad para todas las entidades de datos.
+// @version: 1.0.0
+// @author: L.I.A Legacy
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// -----------------------------------------------------
+// Dominio: Usuarios (Authentication & Authorization)
+// -----------------------------------------------------
+model User {
+  id           String    @id @default(uuid())
+  spotifyId    String    @unique
+  displayName  String
+  email        String    @unique
+  avatarUrl    String?
+  role         UserRole  @default(ARTIST)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  coins       Coin[]
+  submissions Submission[]
+
+  @@map("users")
+}
+
+enum UserRole {
+  ARTIST
+  CURATOR
+  ADMIN
+}
+
+// -----------------------------------------------------
+// Dominio: Monetización (Submissions & Coins)
+// -----------------------------------------------------
+model CoinPackage {
+  id        String   @id @default(uuid())
+  name      String   @unique // e.g., "INDIE Pass"
+  price     Int      // En centavos para evitar problemas de punto flotante
+  currency  String   @default("USD")
+  priority  Int      @unique // 1 = más alta, 99 = más baja
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  coins Coin[]
+
+  @@map("coin_packages")
+}
+
+model Coin {
+  id             String    @id @default(uuid())
+  status         CoinStatus @default(AVAILABLE)
+  ownerId        String
+  packageId      String
+  createdAt      DateTime  @default(now())
+  usedAt         DateTime?
+
+  owner         User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  coinPackage   CoinPackage   @relation(fields: [packageId], references: [id])
+  submission    Submission?
+
+  @@map("coins")
+}
+
+enum CoinStatus {
+  AVAILABLE
+  USED
+  EXPIRED
+}
+
+model Submission {
+  id           String           @id @default(uuid())
+  trackId      String
+  trackTitle   String
+  trackArtist  String
+  trackUrl     String
+  status       SubmissionStatus @default(PENDING)
+  submittedById String
+  usedCoinId   String           @unique
+
+  submittedBy  User             @relation(fields: [submittedById], references: [id], onDelete: Cascade)
+  usedCoin     Coin             @relation(fields: [usedCoinId], references: [id])
+  curatedAt    DateTime?
+
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@map("submissions")
+}
+
+enum SubmissionStatus {
+  PENDING
+  REJECTED
+  ACCEPTED
+}
